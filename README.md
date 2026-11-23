@@ -37,3 +37,10 @@ Homoglyph attacks are cheap: swap one Latin letter in a domain or username for a
 `skeleton` is deliberately shallow. It only substitutes characters present in `CONFUSABLES`; it does not normalize, case-fold, or apply the identifier profile. So `skeleton("\u0430")` is `"a"`, but `skeleton("A")` is `"A"` and `skeleton("\u00c5")` is `"A"` while `skeleton("a")` is `"a"` — case is preserved for characters that are not themselves confusable. That means `skeleton("\u0430") != skeleton("A")` even though both look like letters. This is intentional: the function answers "which characters are lookalikes of ASCII?", not "are these two strings equivalent under UTS #39?".
 
 `is_confusable` accepts only a single-character string. Passing `"ab"`, `""`, or a non-string returns `False` rather than raising, because the function is a predicate over code points. `find_confusables` and `skeleton` raise `TypeError` on non-string input, since there is no sensible silent fallback for a string operation.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
