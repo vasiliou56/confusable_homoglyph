@@ -1,6 +1,6 @@
 [project]
 name = "confusable-homoglyph"
-version = "0.1.0"
+version = "0.1.1"
 description = "Detects Unicode characters that look like ASCII letters or digits."
 requires-python = ">=3.10"
 dependencies = []
